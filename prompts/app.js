@@ -475,23 +475,27 @@ function resultHtml(r, i, card){
   if (i === 0) return `<section class="block">${asks}<div class="block-h"><h3>${label}</h3><span class="fine num">${esc(fmtWhen(r.date))}</span></div>${warn}${tools}${body}</section>`;
   return `<details class="block old"><summary>${label} anterior · <span class="num">${esc(fmtWhen(r.date))}</span></summary>${asks}${warn}${tools}${body}</details>`;
 }
+/* código da tarefa: T + número do cartão no quadro da Carteira (o mesmo do site) */
+const taskCode = t => t && t.idShort ? 'T' + String(t.idShort).padStart(3, '0') : '';
+const taskLabel = t => (taskCode(t) ? taskCode(t) + ' · ' : '') + t.name;
 function taskMatches(){
   const q = st.reg ? st.reg.q.trim().toLowerCase() : '';
-  return (st.tasks || []).filter(t => !q || t.name.toLowerCase().includes(q));
+  const code = /^t\d{1,5}$/.test(q) ? Number(q.slice(1)) : null;
+  return (st.tasks || []).filter(t => !q || (code !== null ? t.idShort === code : taskLabel(t).toLowerCase().includes(q)));
 }
 function taskOptions(){
-  return taskMatches().map(t => `<option value="${esc(t.id)}"${st.reg && t.id === st.reg.task ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
+  return taskMatches().map(t => `<option value="${esc(t.id)}"${st.reg && t.id === st.reg.task ? ' selected' : ''}>${esc(taskLabel(t))}</option>`).join('');
 }
 function regTarget(){
   const t = st.reg && (st.tasks || []).find(x => x.id === st.reg.task);
-  return t ? `Vai gravar em: ${t.name}` : 'Escolha uma tarefa na lista.';
+  return t ? `Vai gravar em: ${taskLabel(t)}` : 'Escolha uma tarefa na lista.';
 }
 function regHtml(){
   const r = st.reg;
   if (!st.tasks) return '<div class="reg"><p class="fine">Carregando as tarefas da Carteira…</p></div>';
   return `<div class="reg">
     <label class="fld"><span>Tarefa da Carteira</span>
-      <input class="inp" id="regQ" placeholder="Buscar tarefa…" autocomplete="off" value="${esc(r.q)}"></label>
+      <input class="inp" id="regQ" placeholder="Buscar tarefa ou código (T079)…" autocomplete="off" value="${esc(r.q)}"></label>
     <select class="inp" id="regTask" size="6" aria-label="Tarefa da Carteira">${taskOptions()}</select>
     <label class="fld"><span>Linha do histórico <span class="fine num">entra como ${esc(todayMark())} - texto</span></span>
       <input class="inp" id="regText" maxlength="500" autocomplete="off" value="${esc(r.text)}"></label>
@@ -798,7 +802,7 @@ async function openReg(el){
   renderDetail();
   try {
     const board = (st.conn && st.conn.board) || CARTEIRA;
-    const list = await api('GET', `/boards/${encodeURIComponent(board)}/cards/open`, {fields: 'name,dateLastActivity'});
+    const list = await api('GET', `/boards/${encodeURIComponent(board)}/cards/open`, {fields: 'name,dateLastActivity,idShort'});
     st.tasks = list.sort((a, b) => String(b.dateLastActivity).localeCompare(String(a.dateLastActivity)));
     const saved = load(TASK_KEY, {})[r.card.id];
     if (st.reg && st.tasks.some(t => t.id === saved)) st.reg.task = saved;

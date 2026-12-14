@@ -154,6 +154,12 @@ a.tab{text-decoration:none;display:inline-block}
 .lb.plat3{color:var(--plat3);background:var(--plat3-bg)}
 .lb.other{color:var(--fg-2);background:var(--surface-2);border:1px solid var(--line)}
 .next-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-strong);background:var(--accent-soft);border-radius:3px;padding:1px 6px}
+/* código da tarefa (T + número do cartão no Trello) para citar no chat */
+.c-code{margin-left:auto;border:0;background:transparent;padding:0 3px;border-radius:3px;font:600 10.5px/1.5 ui-monospace,Consolas,monospace;color:var(--fg-3);letter-spacing:.02em;cursor:copy}
+.c-code:hover,.c-code:focus-visible{color:var(--accent-strong);background:var(--accent-soft)}
+.d-code{border:1px solid var(--line-2);background:var(--surface);border-radius:4px;padding:3px 8px;font:700 12px ui-monospace,Consolas,monospace;color:var(--fg-2);cursor:copy;white-space:nowrap}
+.d-code:hover{color:var(--accent-strong);border-color:var(--accent)}
+.g-code{font:600 10.5px ui-monospace,Consolas,monospace;color:var(--fg-3);margin-right:6px;white-space:nowrap}
 .c-main{display:flex;gap:7.5px;align-items:flex-start}
 .ring{flex:none;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--fg-3);margin-top:1px;display:grid;place-items:center;color:var(--on-accent)}
 .ring.and{background:conic-gradient(var(--accent) 0 50%,transparent 50% 100%);border-color:var(--accent)}
@@ -410,7 +416,7 @@ button.ring.ok:hover{background:var(--accent)}
       <div class="spacer"></div>
       <label class="search" title="Atalho: /">
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Buscar tarefa, nota, RC, pessoa…" autocomplete="off" aria-label="Buscar">
+        <input id="q" type="search" placeholder="Buscar tarefa, código (T079), nota, RC, pessoa…" autocomplete="off" aria-label="Buscar">
       </label>
       <button class="btn primary" id="btnNew" type="button" data-act="new" title="Nova tarefa (N)" hidden>
         <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Nova tarefa</button>
@@ -652,6 +658,15 @@ function autoPlats(s){
   }).map(p => p.id);
 }
 
+/* ---------- código da tarefa ---------- */
+/* T + número que o Trello dá ao cartão no quadro (idShort, também visível no endereço do cartão): fixo, não se repete */
+function cardNum(c){
+  if (Number.isInteger(c.idShort) && c.idShort > 0) return c.idShort;
+  const m = /\/c\/[^/]+\/(\d+)-/.exec(c.url || ''); return m ? Number(m[1]) : null;
+}
+const taskCode = n => n ? 'T' + String(n).padStart(3, '0') : '';
+const codeBtn = (t, cls) => t.code ? `<button type="button" class="${cls}" data-copy="${esc(t.code)}" title="Copiar o código ${esc(t.code)} para citar no chat" aria-label="Copiar código ${esc(t.code)}">${esc(t.code)}</button>` : '';
+
 /* ---------- monta o modelo a partir do Trello ---------- */
 function build(b){
   const labels = new Map((b.labels || []).map(l => [l.id, l]));
@@ -677,6 +692,7 @@ function build(b){
     const dated = items.filter(i => !i.on && i.due).sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0);
     return {
       id: c.id, title: c.name, url: c.shortUrl || c.url, listId: c.idList, pos: c.pos, rawDesc: c.desc || '',
+      num: cardNum(c), code: taskCode(cardNum(c)),
       due: c.due ? isoLocal(new Date(c.due)) : null, done: !!c.dueComplete, labelIds: c.idLabels || [],
       plats: [...new Set(roles.filter(x => PLATS.some(p => p.id === x.r)).map(x => x.r))],
       urgLabel: roles.some(x => x.r === 'urg'),
@@ -732,7 +748,7 @@ function baseMatch(t){
     const refs = t.refs.map(refStr).join(' ');
     const hay = norm([t.title, t.notes.join(' '), refs, t.waiting, t.priority, t.checklists.flatMap(c => c.items.map(i => i.name)).join(' '), t.plats.join(' '), listOf(t).name].join(' '));
     const hayN = normRef(hay);
-    if (!norm(ui.q).split(/\s+/).filter(Boolean).every(w => hay.includes(w) || (normRef(w).length >= 4 && hayN.includes(normRef(w))))) return false;
+    if (!norm(ui.q).split(/\s+/).filter(Boolean).every(w => /^t\d{1,5}$/.test(w) ? Number(w.slice(1)) === t.num : (hay.includes(w) || (normRef(w).length >= 4 && hayN.includes(normRef(w)))))) return false;
   }
   if (ui.waiting){
     const w = norm(t.waiting).trim();
@@ -817,7 +833,7 @@ function cardHTML(t, opts = {}){
     ? `<button type="button" class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" data-ring="${esc(t.id)}" title="${ringTitle}" aria-label="${ringTitle}">${t.done ? ICON.tick : ''}</button>`
     : `<span class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" title="${ringTitle}">${t.done ? ICON.tick : ''}</span>`;
   return `<article class="card ${cls} ${opts.next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" ${w ? 'draggable="true"' : ''}>
-    ${tags ? `<div class="labels">${tags}</div>` : ''}
+    ${tags || t.code ? `<div class="labels">${tags}${codeBtn(t, 'c-code')}</div>` : ''}
     <div class="c-main">${ring}<div class="c-title">${esc(t.title)}</div></div>
     ${flag}
     ${lastUpdate(t) ? `<div class="c-note">${esc(lastUpdate(t))}</div>` : ''}
@@ -957,7 +973,7 @@ function renderGrade(){
   return `<div class="scroll"><div class="tbl-wrap"><table>
     <thead><tr>${th('title', 'Tarefa')}${th('plat', 'Plat.')}${th('list', 'Etapa')}${th('due', 'Lembrete')}${th('waiting', 'Aguardando')}${th('since', 'Na etapa')}<th scope="col">Última atualização</th></tr></thead>
     <tbody>${rows.map(t => { const s = visState(t); const d = daysSince(stageSince(t)); return `<tr class="${s === 'late' || s === 'today' || s === 'urg' ? s : ''}" data-open="${esc(t.id)}" tabindex="0">
-      <td class="t">${esc(t.title)}</td><td>${platLabels(t) || '—'}</td><td>${esc(listOf(t).name)}</td>
+      <td class="t">${t.code ? `<span class="g-code">${esc(t.code)}</span>` : ''}${esc(t.title)}</td><td>${platLabels(t) || '—'}</td><td>${esc(listOf(t).name)}</td>
       <td class="dd">${t.due ? dueBadge(t) : '<span class="due none">—</span>'}</td><td>${esc(t.waiting) || '—'}</td>
       <td class="dd">${d === null ? '—' : plural(d, 'dia', 'dias')}</td><td class="n">${esc(lastUpdate(t)) || '—'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="empty">Nenhuma tarefa com os filtros atuais.</td></tr>'}</tbody>
   </table></div></div>`;
@@ -976,7 +992,7 @@ function renderLembretes(){
   const item = t => { const s = visState(t); return `<button type="button" class="ritem ${s === 'late' || s === 'today' || s === 'urg' ? s : ''}" data-open="${esc(t.id)}">
     <span class="rdate">${t.due ? `${esc(fmt(t.due))}<small>${weekday(t.due)} · ${esc(relText(t).replace('Atrasada há ', '-').replace('Vence em ', '+'))}</small>` : '—'}</span>
     <span><span class="rt">${esc(t.title)}</span>${lastUpdate(t) ? `<br><span class="rs">${esc(lastUpdate(t))}</span>` : ''}
-    <span class="rb">${esc(listOf(t).name)}${t.plats.length ? ' · ' + esc(t.plats.join(', ')) : ''}${t.waiting ? ' · aguardando ' + esc(t.waiting) : ''}${t.urg ? ' · <span style="color:var(--urg)">urgente</span>' : ''}</span></span>
+    <span class="rb">${t.code ? esc(t.code) + ' · ' : ''}${esc(listOf(t).name)}${t.plats.length ? ' · ' + esc(t.plats.join(', ')) : ''}${t.waiting ? ' · aguardando ' + esc(t.waiting) : ''}${t.urg ? ' · <span style="color:var(--urg)">urgente</span>' : ''}</span></span>
   </button>`; };
   return `<div class="scroll"><div class="rem">${groups.filter(g => g[2].length).map(([cls, name, arr]) => `<section><h2 class="${cls}">${name} <span class="n">${arr.length}</span></h2><div class="rlist">${arr.map(item).join('')}</div></section>`).join('') || '<div class="empty">Nenhuma tarefa com os filtros atuais.</div>'}</div></div>`;
 }
@@ -1001,6 +1017,7 @@ function renderDrawer(){
     <div class="d-head"><span class="col-step">${l.idx}</span>
       <select class="d-move" data-act="move" aria-label="Etapa" ${dis}>${board.lists.map(x => `<option value="${esc(x.id)}" ${x.id === t.listId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
       <span class="spacer"></span>
+      ${codeBtn(t, 'd-code')}
       <a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" title="Abrir este cartão no Trello">${ICON.ext}Trello</a>
       <button type="button" class="btn icon ghost" data-close aria-label="Fechar">${ICON.x}</button></div>
     <div class="d-body" data-id="${esc(t.id)}">
@@ -1254,7 +1271,7 @@ async function refresh(manual){
   const params = {
     fields: 'name,url,shortUrl',
     lists: 'open', list_fields: 'name,pos',
-    cards: 'open', card_fields: 'name,desc,due,dueComplete,idList,idLabels,shortUrl,url,pos,dateLastActivity,closed',
+    cards: 'open', card_fields: 'name,desc,due,dueComplete,idList,idLabels,shortUrl,url,pos,dateLastActivity,closed,idShort',
     labels: 'all', label_fields: 'name,color', labels_limit: '100',
     checklists: 'all'
   };
