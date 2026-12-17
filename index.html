@@ -181,6 +181,46 @@ a.tab{text-decoration:none;display:inline-block}
 .done-toggle svg{transition:transform .15s}
 .done-toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
 
+/* ---------- foco do dia ---------- */
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:var(--surface);flex:none}
+.seg button{border:0;background:transparent;padding:5px 13px;font-weight:600;font-size:12.5px;color:var(--fg-2)}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.seg button:focus-visible{outline-offset:-3px}
+.foco{flex:1;min-height:0;overflow:auto;padding:14px 22px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-content:start}
+.fg{grid-column:1/-1;min-width:0}
+.fg.shut.half{grid-column:auto}
+.fg-head{display:flex;align-items:center;gap:8px;padding:0 2px 8px;border:0;background:transparent;width:100%;text-align:left}
+.fg-head svg{color:var(--fg-3);flex:none;transition:transform .15s}
+.fg-head[aria-expanded="true"] svg{transform:rotate(90deg)}
+.fg-t{font-size:15.5px;font-weight:700;line-height:1.3}
+.fg-n{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--col-bg);color:var(--fg-2)}
+.fg-d{font-size:12px;color:var(--fg-3)}
+.fg.late .fg-t{color:var(--late)} .fg.late .fg-n{background:var(--late-bg);color:var(--late)}
+.fg.today .fg-t{color:var(--today)} .fg.today .fg-n{background:var(--today-bg);color:var(--today)}
+.fg.me .fg-t{color:var(--accent-strong)} .fg.me .fg-n{background:var(--accent-soft);color:var(--accent-strong)}
+.fg.shut{border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.fg.shut .fg-head{padding:9px 12px}
+.fg-soon{font-size:11.5px;font-weight:700;color:var(--soon);background:var(--soon-bg);border-radius:999px;padding:1.5px 9px}
+.fg-ok{grid-column:1/-1;font-weight:600;color:var(--accent-strong);background:var(--accent-soft);border-radius:8px;padding:10px 14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.fgrid .card{gap:5px;padding:10px 12px 9px}
+.fgrid .c-note{-webkit-line-clamp:2}
+.fgrid .labels{flex-wrap:nowrap}
+.fgrid .labels > *{flex:none}
+.fgrid .labels .c-stage{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:3px;font-size:11.5px;color:var(--fg-3);font-weight:600}
+.pill{font-size:11px;font-weight:700;border-radius:3px;padding:1px 7px;white-space:nowrap}
+.pill.late{background:var(--late);color:var(--on-late)} .pill.today{background:var(--today);color:var(--on-today)}
+.pill.urg{background:var(--urg);color:var(--on-urg)} .pill.soon{background:var(--soon-bg);color:var(--soon)}
+.f-foot{display:flex;align-items:flex-end;gap:10px;margin-top:auto;padding:2px 0 0 25px;min-height:27px}
+.f-foot .c-foot{flex:1;min-width:0;padding:0 0 3px;gap:3px 10px}
+.meta.cb{color:var(--accent-strong);font-weight:600}
+.cob{flex:none;border:1px solid var(--line-2);background:var(--surface);border-radius:5px;padding:3px 10px;font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.cob.ck-pick{gap:6px}
+.cob:hover{border-color:var(--accent);background:var(--accent-soft)}
+.cob:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.cob svg{color:var(--accent-strong)} .cob small{color:var(--fg-3);font-weight:600;font-size:11px}
+
 /* ---------- resumo ---------- */
 .scroll{flex:1;min-height:0;overflow:auto;padding:16px 16px 26px}
 .dash{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
@@ -304,12 +344,15 @@ details.adv summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--fg
 .loading{display:flex;gap:24px;padding:18px 22px}
 .skel{flex:0 0 300px;height:320px;border-radius:9.5px;background:var(--col-bg);opacity:.7}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-weight:600;font-size:12.5px;z-index:40;box-shadow:var(--shadow-h)}
+@media (max-width:640px){.foco{padding:12px 12px 24px}.fg.shut.half{grid-column:1/-1}.fgrid .labels{flex-wrap:wrap}}
 @media (max-width:640px){.search{flex:1 1 100%;order:5}.today-label{display:none}.ro-tag{display:none}.col{flex:0 0 88vw}}
 
 /* ---------- painel de notas (à direita do quadro) ---------- */
 .work{flex:1;min-height:0;display:flex}
 .work > .main{flex:1 1 auto;min-width:0}
 .work.q > .main{flex:0 1 auto}
+.work.fo > .main{flex:1 1 0}
+.work.fo > .np{flex:0 0 400px}
 .np{flex:1 1 340px;min-width:340px;max-width:640px;margin-left:auto;display:flex;flex-direction:column;min-height:0;background:var(--surface);border-left:1px solid var(--line)}
 .np-head{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 14px;border-bottom:1px solid var(--line)}
 .np-head h2{margin:0;font-size:14px;font-weight:700}
@@ -494,6 +537,8 @@ let conn = load(STORE, null);          // {key, token, board}
 const saved = load(UI_STORE, {});
 const ui = {
   view: ['quadro','resumo','grade','lembretes'].includes(saved.view) ? saved.view : 'quadro',
+  mode: saved.mode === 'etapas' ? 'etapas' : 'foco',                                   // quadro: foco do dia ou colunas por etapa
+  shut: new Set(Array.isArray(saved.shut) ? saved.shut : ['week', 'wait']),             // grupos recolhidos no foco do dia
   q: '', quick: null, waiting: '',
   plats: new Set(Array.isArray(saved.plats) ? saved.plats : []),
   known: new Set(Array.isArray(saved.known) ? saved.known : []),
@@ -501,7 +546,7 @@ const ui = {
   open: null, newTask: null, raw: false, confirmArchive: false, dirty: false,
   doneOpen: new Set(), sort: {key:'due', dir:1}, setup: false, setupMsg: null
 };
-function persistUi(){ save(UI_STORE, {view: ui.view, plats: [...ui.plats], known: [...ui.known], noLabel: ui.noLabel}); }
+function persistUi(){ save(UI_STORE, {view: ui.view, mode: ui.mode, shut: [...ui.shut], plats: [...ui.plats], known: [...ui.known], noLabel: ui.noLabel}); }
 /* plataforma que este navegador ainda não conhecia entra ligada no filtro */
 function syncPlats(){
   let changed = false;
@@ -593,6 +638,8 @@ const ICON = {
 const FIELD_RE = /^\*\*\s*(Aguardando|Refs|Prioridade|Criada em)\s*:\s*\*\*\s*(.*)$/i;
 const HIST_RE = /^\*\*\s*Hist[oó]rico\s*\*\*\s*$/i;
 const MOVE_RE = /^(\d{1,2})\/(\d{1,2})\s*-\s*Movida\s*:/i;
+/* linha gravada pelo botão Cobrado: "dd/mm - Cobrado <quem>, volta em dd/mm" */
+const COB_RE = /^(\d{1,2})\/(\d{1,2})\s*-\s*Cobrado\b.*, volta em \d{1,2}\/\d{1,2}$/i;
 const FKEY = {aguardando:'waiting', refs:'refs', prioridade:'priority', 'criada em':'created'};
 function splitDesc(desc){
   const lines = String(desc || '').split(/\r?\n/);
@@ -693,7 +740,7 @@ function build(b){
     return {
       id: c.id, title: c.name, url: c.shortUrl || c.url, listId: c.idList, pos: c.pos, rawDesc: c.desc || '',
       num: cardNum(c), code: taskCode(cardNum(c)),
-      due: c.due ? isoLocal(new Date(c.due)) : null, done: !!c.dueComplete, labelIds: c.idLabels || [],
+      due: c.due ? isoLocal(new Date(c.due)) : null, dueRaw: c.due || null, done: !!c.dueComplete, labelIds: c.idLabels || [],
       plats: [...new Set(roles.filter(x => PLATS.some(p => p.id === x.r)).map(x => x.r))],
       urgLabel: roles.some(x => x.r === 'urg'),
       urg: roles.some(x => x.r === 'urg') || p.priority.toLowerCase().startsWith('urgente amanh'),
@@ -734,8 +781,8 @@ function stageSince(t){
   return t.created;
 }
 function daysSince(iso){ return iso ? Math.max(0, -diffDays(iso)) : null; }
-/* última anotação escrita à mão; as linhas automáticas "Movida: X → Y" só aparecem se não houver outra */
-function lastUpdate(t){ return t.notes.find(n => !MOVE_RE.test(n)) || t.notes[0] || ''; }
+/* última anotação escrita à mão; as linhas automáticas ("Movida: X → Y" e a do botão Cobrado) só aparecem se não houver outra */
+function lastUpdate(t){ return t.notes.find(n => !MOVE_RE.test(n) && !COB_RE.test(n)) || t.notes[0] || ''; }
 function listOf(t){ return board.lists.find(l => l.id === t.listId) || {name: '—', idx: 0}; }
 const isPend = l => /pendente/i.test(l.name);
 const isRet = l => /aguardando retorno/i.test(l.name);
@@ -828,18 +875,22 @@ function cardHTML(t, opts = {}){
   if (t.priority && !/amanh/i.test(t.priority) && /urgente|importante/i.test(t.priority)) foot.push(`<span class="meta" style="color:var(--late);font-weight:700">${esc(t.priority)}</span>`);
   const tags = platLabels(t) + (opts.next ? '<span class="next-tag">Próxima</span>' : '');
   const w = canWrite();
-  const ringTitle = t.done ? 'Concluída — clique para reabrir' : (w ? 'Marcar como concluída' : (t.and ? 'Em andamento' : 'Não iniciada'));
-  const ring = w
-    ? `<button type="button" class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" data-ring="${esc(t.id)}" title="${ringTitle}" aria-label="${ringTitle}">${t.done ? ICON.tick : ''}</button>`
-    : `<span class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" title="${ringTitle}">${t.done ? ICON.tick : ''}</span>`;
   return `<article class="card ${cls} ${opts.next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" ${w ? 'draggable="true"' : ''}>
     ${tags || t.code ? `<div class="labels">${tags}${codeBtn(t, 'c-code')}</div>` : ''}
-    <div class="c-main">${ring}<div class="c-title">${esc(t.title)}</div></div>
+    <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div></div>
     ${flag}
     ${lastUpdate(t) ? `<div class="c-note">${esc(lastUpdate(t))}</div>` : ''}
     <div class="c-foot">${foot.join('')}</div>
     ${ckLine(t)}
   </article>`;
+}
+/* bolinha do cartão: concluir ou reabrir */
+function ringHTML(t){
+  const w = canWrite();
+  const ringTitle = t.done ? 'Concluída — clique para reabrir' : (w ? 'Marcar como concluída' : (t.and ? 'Em andamento' : 'Não iniciada'));
+  return w
+    ? `<button type="button" class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" data-ring="${esc(t.id)}" title="${ringTitle}" aria-label="${ringTitle}">${t.done ? ICON.tick : ''}</button>`
+    : `<span class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" title="${ringTitle}">${t.done ? ICON.tick : ''}</span>`;
 }
 /* próxima check com prazo (só em tarefa aberta); a cor segue o prazo da check, não o lembrete do cartão */
 function ckLine(t){
@@ -870,13 +921,13 @@ function renderStrip(){
   const chip = (q, cls, label) => `<button type="button" class="chip ${cls}" data-quick="${q}" aria-pressed="${ui.quick === q}"><span class="dot"></span><b class="num">${n(q)}</b> ${label}</button>`;
   const names = [...new Set(board.tasks.filter(t => !t.done && t.waiting).map(t => t.waiting.trim()))].sort((a, b) => a.localeCompare(b, 'pt'));
   const anyFilter = ui.q || ui.quick || ui.waiting || PLATS.some(p => !ui.plats.has(p.id)) || !ui.noLabel;
+  const chips = [['late', 'late', 'atrasadas'], ['today', 'today', 'vencem hoje'], ['week', 'soon', 'próx. 7 dias'], ['urg', 'urg', 'urgentes'], ['and', 'and', 'em andamento'], ['none', '', 'sem lembrete']];
+  const quadro = ui.view === 'quadro', foco = quadro && ui.mode === 'foco';
+  const seg = (m, label) => `<button type="button" data-mode="${m}" aria-pressed="${ui.mode === m}">${label}</button>`;
+  /* no foco do dia os grupos já contam atrasadas e vencem hoje: só aparece a etiqueta do filtro ligado */
   el.innerHTML = `<div class="strip">
-    ${chip('late', 'late', 'atrasadas')}
-    ${chip('today', 'today', 'vencem hoje')}
-    ${chip('week', 'soon', 'próx. 7 dias')}
-    ${chip('urg', 'urg', 'urgentes')}
-    ${chip('and', 'and', 'em andamento')}
-    ${chip('none', '', 'sem lembrete')}
+    ${quadro ? `<span class="seg" role="group" aria-label="Modo do quadro">${seg('foco', 'Foco do dia')}${seg('etapas', 'Etapas')}</span>${foco ? '' : '<span class="sep"></span>'}` : ''}
+    ${chips.filter(c => !foco || c[0] === ui.quick).map(c => chip(...c)).join('')}
     <span class="sep"></span>
     ${PLATS.map(p => `<button type="button" class="lb-toggle ${p.cls}" data-plat="${esc(p.id)}" aria-pressed="${ui.plats.has(p.id)}">${esc(platName(p.id))}</button>`).join('')}
     <button type="button" class="lb-toggle none" data-plat="__none" aria-pressed="${ui.noLabel}">Sem etiqueta</button>
@@ -891,7 +942,93 @@ function renderStrip(){
   </div>`;
 }
 
-/* ---------- visão Quadro ---------- */
+/* ---------- quadro: Foco do dia ----------
+   Agrupa as tarefas abertas pelo que fazer hoje, usando o prazo mais cedo entre o lembrete e a check aberta mais próxima. */
+const FOCO = [
+  ['late', 'late', 'Atrasadas', 'cobrar ou resolver'],
+  ['today', 'today', 'Vencem hoje', ''],
+  ['me', 'me', 'Iniciar agora', 'minha vez'],
+  ['none', '', 'Sem lembrete', 'definir uma data para não esquecer'],
+  ['week', '', 'Próximos 7 dias', ''],
+  ['wait', '', 'Em espera, no prazo', ''],
+  ['done', '', 'Concluídas', 'encontradas na busca']
+];
+const COB_DIAS = 7;   // quantos dias o botão Cobrado empurra o prazo
+const dow = iso => new Date(dayNum(iso) * 864e5).getUTCDay();
+function cobDate(){ const d = addDays(TODAY, COB_DIAS), w = dow(d); return w === 6 ? addDays(d, 2) : w === 0 ? addDays(d, 1) : d; }
+/* próximo dia útil: amanhã, ou segunda quando hoje é sexta ou sábado */
+function nextWork(){ const w = dow(TODAY); return w === 5 ? 3 : w === 6 ? 2 : 1; }
+function focoGroup(t){
+  if (t.done) return 'done';
+  const e = effDue(t), d = e ? diffDays(e) : null;
+  if (d !== null && d < 0) return 'late';
+  if (d === 0) return 'today';
+  if (isPend(listOf(t))) return 'me';
+  if (d === null) return 'none';
+  return d <= 7 ? 'week' : 'wait';
+}
+const prioRank = t => t.urg ? 0 : /^urgente/i.test(t.priority) ? 1 : /importante/i.test(t.priority) ? 2 : /baixa/i.test(t.priority) ? 4 : 3;
+function lastCob(t){
+  const n = t.notes.find(x => COB_RE.test(x)); if (!n) return null;
+  const m = COB_RE.exec(n), iso = noteISO(m[1], m[2]); return iso ? daysSince(iso) : null;
+}
+function focoCard(t, g, next){
+  const l = listOf(t), ds = dueState(t), w = canWrite(), e = effDue(t), d = e ? diffDays(e) : null;
+  let pill = '';
+  if (g === 'late') pill = `<span class="pill late">${esc(ds === 'late' ? relText(t) : `Check ${ckRel(t.ckNext.due)}`)}</span>`;
+  else if (g === 'today') pill = `<span class="pill today">${ds === 'today' ? 'Vence hoje' : 'Check vence hoje'}</span>`;
+  else if (g === 'week' && d <= nextWork()) pill = `<span class="pill soon">${d === 1 ? 'Amanhã' : weekday(e)}</span>`;
+  if (t.urg && !t.done) pill += '<span class="pill urg">Urgente</span>';
+  const foot = [];
+  if (t.due) foot.push(g === 'late' || g === 'today' ? `<span class="meta" title="Lembrete">${ICON.cal}<span class="num">${esc(fmt(t.due))}</span></span>` : dueBadge(t));
+  if (t.waiting) foot.push(`<span class="meta" title="Aguardando">${ICON.wait}${esc(t.waiting)}</span>`);
+  if (isRet(l) && !t.done){
+    const n = daysSince(stageSince(t));
+    if (n !== null) foot.push(`<span class="meta since ${n >= 14 ? 'long' : ''}" title="Tempo nesta etapa">${ICON.clock}há ${plural(n, 'dia', 'dias')}</span>`);
+  }
+  const cb = t.done ? null : lastCob(t);
+  if (cb !== null) foot.push(`<span class="meta cb" title="Última cobrança pelo botão Cobrado">${ICON.tick}${cb === 0 ? 'cobrado hoje' : `cobrado há ${plural(cb, 'dia', 'dias')}`}</span>`);
+  if (t.ckTotal) foot.push(`<span class="meta" title="Checklist">${ICON.ck}<span class="num">${t.ckDone}/${t.ckTotal}</span></span>`);
+  if (t.refs.length) foot.push(`<span class="meta" title="${esc(t.refs.map(refStr).join(' · '))}">${ICON.ref}<span class="num">${t.refs.length}</span></span>`);
+  if (!t.urg && /urgente|importante/i.test(t.priority)) foot.push(`<span class="meta" style="color:var(--late);font-weight:700">${esc(t.priority)}</span>`);
+  else if (/baixa/i.test(t.priority)) foot.push('<span class="meta">Prioridade baixa</span>');
+  const pick = label => `<label class="cob ck-pick" title="Escolher a data do lembrete">${ICON.cal}${label}<input type="date" class="ck-date" data-foco-due="${esc(t.id)}" value="${t.due || ''}" aria-label="${label}: ${esc(t.title)}"></label>`;
+  let act = '';
+  if (w && (g === 'late' || g === 'today')) act = isPend(l) && ds !== 'none' && ds !== 'future' && ds !== 'soon' ? pick('Remarcar')
+    : `<button type="button" class="cob" data-cob="${esc(t.id)}" title="Registra a cobrança no histórico e volta a lembrar em ${esc(ddmm(cobDate()))}">${ICON.tick}Cobrado<small>+${COB_DIAS} dias</small></button>`;
+  else if (w && g === 'none') act = pick('Definir lembrete');
+  const cls = t.done ? 'done' : g === 'late' || g === 'today' ? g : t.urg ? 'urg' : '';
+  return `<article class="card ${cls} ${next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}">
+    <div class="labels">${platLabels(t)}${pill}${next ? '<span class="next-tag">Próxima</span>' : ''}${g === 'me' ? '' : `<span class="c-stage" title="${esc(l.name)}">${l.idx}. ${esc(l.name)}</span>`}${codeBtn(t, 'c-code')}</div>
+    <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div></div>
+    ${lastUpdate(t) ? `<div class="c-note">${esc(lastUpdate(t))}</div>` : ''}
+    ${ckLine(t)}
+    ${foot.length || act ? `<div class="f-foot"><div class="c-foot">${foot.join('')}</div>${act}</div>` : ''}
+  </article>`;
+}
+function renderFoco(){
+  const by = {}; FOCO.forEach(g => { by[g[0]] = []; });
+  /* concluídas só aparecem quando há busca; nas Etapas elas continuam no fim de cada coluna */
+  board.tasks.filter(t => matches(t) && (!t.done || ui.q)).forEach(t => by[focoGroup(t)].push(t));
+  const byPrio = (a, b) => Math.min(prioRank(a), 3) - Math.min(prioRank(b), 3) || byPrazo(a, b);
+  by.late.sort(byPrio); by.today.sort(byPrio); by.none.sort(byPrio); by.week.sort(byPrazo); by.wait.sort(byPrazo);
+  by.me.sort((a, b) => prioRank(a) - prioRank(b) || byQueue(a, b));
+  const filtered = !!(ui.q || ui.quick || ui.waiting);   // com filtro ligado, nenhum resultado fica escondido em grupo recolhido
+  const nw = nextWork(), soon = by.week.filter(t => diffDays(effDue(t)) <= nw).length;
+  const isShut = k => !filtered && ui.shut.has(k);
+  const html = FOCO.filter(g => by[g[0]].length).map(([k, cls, title, sub]) => {
+    const shut = isShut(k), half = (k === 'week' && isShut('wait') && by.wait.length) || (k === 'wait' && isShut('week') && by.week.length);
+    const extra = k === 'week' && soon ? `<span class="fg-soon">${nw === 1 ? `${soon} amanhã` : `${soon} até segunda`}</span>` : sub ? `<span class="fg-d">${sub}</span>` : '';
+    return `<section class="fg ${cls} ${shut ? 'shut' : ''} ${half ? 'half' : ''}" aria-label="${title}">
+      <button type="button" class="fg-head" data-fg="${k}" aria-expanded="${!shut}">${ICON.chev}<span class="fg-t">${title}</span><span class="fg-n num">${by[k].length}</span>${extra}</button>
+      ${shut ? '' : `<div class="fgrid">${by[k].map((t, i) => focoCard(t, k, k === 'me' && i === 0 && !filtered)).join('')}</div>`}
+    </section>`;
+  }).join('');
+  const ok = !filtered && !by.late.length && !by.today.length ? '<div class="fg-ok">Nada atrasado e nada vencendo hoje.</div>' : '';
+  return `<div class="foco">${ok}${html || '<div class="empty">Nada aqui com os filtros atuais.</div>'}</div>`;
+}
+
+/* ---------- quadro: Etapas ---------- */
 function renderBoard(){
   const w = canWrite();
   const cols = board.lists.map(l => {
@@ -1178,12 +1315,14 @@ function captureScroll(){
   const k = {cols: {}};
   const b = $('.board'); if (b) k.bl = b.scrollLeft;
   const s = $('.scroll'); if (s) k.st = s.scrollTop;
+  const f = $('.foco'); if (f) k.ft = f.scrollTop;
   document.querySelectorAll('.col[data-list]').forEach(c => { k.cols[c.dataset.list] = c.querySelector('.cards').scrollTop; });
   return k;
 }
 function restoreScroll(k){
   const b = $('.board'); if (b && k.bl != null) b.scrollLeft = k.bl;
   const s = $('.scroll'); if (s && k.st != null) s.scrollTop = k.st;
+  const f = $('.foco'); if (f && k.ft != null) f.scrollTop = k.ft;
   document.querySelectorAll('.col[data-list]').forEach(c => { const v = k.cols[c.dataset.list]; if (v != null) c.querySelector('.cards').scrollTop = v; });
 }
 function render(opts = {}){
@@ -1200,7 +1339,7 @@ function render(opts = {}){
   const keep = captureScroll();
   renderStrip();
   const v = ui.view;
-  $('#main').innerHTML = v === 'resumo' ? renderResumo() : v === 'grade' ? renderGrade() : v === 'lembretes' ? renderLembretes() : renderBoard();
+  $('#main').innerHTML = v === 'resumo' ? renderResumo() : v === 'grade' ? renderGrade() : v === 'lembretes' ? renderLembretes() : ui.mode === 'foco' ? renderFoco() : renderBoard();
   restoreScroll(keep);
   if (!(opts.keepDrawer && ui.dirty)) renderDrawer();
   syncNotesPanel();
@@ -1307,6 +1446,35 @@ async function moveCard(t, toId){
   t.listId = toId; render();                       // mostra já na nova coluna
   await write(`Movida para ${to.name}`, () => mutateDesc(t.id, d => editDesc(d, s => { s.hist.unshift(histLine(`Movida: ${from} → ${to.name}`)); }), {idList: toId, pos: 'top'}),
     {undo: () => { const tt = T(t.id); if (tt) moveCard(tt, prev); }});
+}
+/* Cobrado: registra no histórico e empurra o que venceu ou vence hoje (lembrete e checks). Lembrete futuro não muda. */
+const cobBusy = new Set();
+let cobAt = 0;
+async function cobrar(t){
+  if (!t || t.done || cobBusy.has(t.id)) return;
+  if (Date.now() - cobAt < 700) return;                 // clique duplo: os cartões sobem e o 2º clique cairia em outra tarefa
+  cobAt = Date.now();
+  if (!canWrite()){ toast('Token só de leitura: gere um token com escrita na conexão.', {err: true}); return; }
+  const id = t.id, code = t.code, to = cobDate();
+  const line = histLine(`Cobrado${t.waiting ? ' ' + t.waiting.trim() : ''}, volta em ${ddmm(to)}`);
+  const old = t.due && diffDays(t.due) <= 0 ? t.dueRaw : null;
+  const open = t.checklists.flatMap(c => c.items).filter(i => !i.on && i.due);
+  const cks = open.filter(i => diffDays(i.due) <= 0).map(i => ({id: i.id, raw: i.raw, name: i.name, it: i}));
+  if (!old && !cks.length) return;
+  cobBusy.add(id);
+  if (old) t.due = to;                                  // mostra já no grupo novo
+  cks.forEach(c => { c.it.due = to; });
+  t.ckNext = open.slice().sort((a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0)[0] || null;
+  t.notes.unshift(line); render({keepDrawer: true});
+  try {
+    await write(`Cobrado${code ? ' ' + code : ''}: volta em ${ddmm(to)}`, async () => {
+      await mutateDesc(id, d => editDesc(d, s => { s.hist.unshift(line); }), old ? {due: `${to}T12:00:00.000Z`} : {});
+      for (const c of cks) await api('PUT', `/cards/${id}/checkItem/${c.id}`, {name: ckName(c.name, to)});
+    }, {undo: () => write('Cobrança desfeita', async () => {
+      await mutateDesc(id, d => editDesc(d, s => { const k = s.hist.findIndex(x => x.trim() === line); if (k >= 0) s.hist.splice(k, 1); }), old ? {due: old} : {});
+      for (const c of cks) await api('PUT', `/cards/${id}/checkItem/${c.id}`, {name: c.raw});
+    })});
+  } finally { cobBusy.delete(id); }
 }
 async function setDone(t, on){
   t.done = on; render();
@@ -1420,6 +1588,9 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-ring], [data-act], [data-ntplat], button, a, [data-open]'); if (!t) return;
   const ds = t.dataset;
   if (ds.ring){ e.stopPropagation(); const tk = T(ds.ring); if (tk && canWrite()) setDone(tk, !tk.done); return; }
+  if (ds.cob){ cobrar(T(ds.cob)); return; }
+  if (ds.mode){ ui.mode = ds.mode; persistUi(); render(); return; }
+  if (ds.fg){ if (ui.q || ui.quick || ui.waiting) return; ui.shut.has(ds.fg) ? ui.shut.delete(ds.fg) : ui.shut.add(ds.fg); persistUi(); render(); return; }
   if (ds.ntplat){ t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')); return; }
   if (ds.act && t.tagName === 'BUTTON'){ act(ds.act, t); return; }
   if (ds.copy){
@@ -1451,6 +1622,11 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'waitSel'){ ui.waiting = el.value; render(); return; }
+  if (el.dataset && el.dataset.focoDue){
+    const v = el.value, tk = T(el.dataset.focoDue);
+    if (v && tk && v !== tk.due) write(`Lembrete: ${fmtLong(v)}`, () => api('PUT', `/cards/${tk.id}`, {due: `${v}T12:00:00.000Z`}));
+    return;
+  }
   if (el.id === 'ckNewDue'){ $('#ckNewDueTxt').textContent = el.value ? fmt(el.value) : 'data'; el.closest('.ck-due').classList.toggle('add', !el.value); return; }
   if (el.dataset && el.dataset.act && el.tagName !== 'BUTTON') act(el.dataset.act, el);
 });
@@ -1518,7 +1694,8 @@ const NP_STORE = 'ch.dash.np';
 const NP_WIDE = window.matchMedia ? matchMedia('(min-width:2300px)') : {matches: true};
 const np = {open: load(NP_STORE, {open: true}).open !== false, sheet: false, loaded: false, unread: 0, todo: 0};
 function syncNotesPanel(){
-  document.querySelector('.work').classList.toggle('q', !!(board && !ui.setup && ui.view === 'quadro'));
+  const wk = document.querySelector('.work').classList, onBoard = !!(board && !ui.setup && ui.view === 'quadro');
+  wk.toggle('q', onBoard && ui.mode === 'etapas'); wk.toggle('fo', onBoard && ui.mode === 'foco');
   const can = !!(conn && board && !ui.setup && ui.view === 'quadro');
   const wide = NP_WIDE.matches;
   const show = can && (wide ? np.open : np.sheet);
