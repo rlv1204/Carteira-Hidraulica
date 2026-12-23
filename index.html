@@ -16,9 +16,9 @@
   --late:#c4314b; --on-late:#ffffff; --late-bg:#fdf0f2; --late-bd:#eab0bb;
   --today:#c25000; --on-today:#ffffff; --today-bg:#fdf3eb; --today-bd:#f0c19d;
   --soon:#835c00; --soon-bg:#fbf4df;
-  --urg:#b0008f; --on-urg:#ffffff; --urg-bg:#fcebf8; --urg-bd:#e5a3d8;
+  --urg:#c4314b; --on-urg:#ffffff; --urg-bg:#fdf0f2; --urg-bd:#eab0bb;
   --and:#8a6d00; --and-bg:#fbf1c7;
-  --plat2:#0f6cbd; --plat2-bg:#e3eefa; --plat1:#7a4fb3; --plat1-bg:#efe7f9; --plat3:#a4511d; --plat3-bg:#fbede3;
+  --plat2:#484644; --plat2-bg:#e6e4e1; --plat1:#484644; --plat1-bg:#e6e4e1; --plat3:#484644; --plat3-bg:#e6e4e1;
   --wait-long:#3d5a80; --wait-long-bg:#e8eef6;
   --bar:#2f6db0; --bar-late:#c4314b; --track:#ecebe9;
   --shadow:0 1px 2px rgba(0,0,0,.08),0 0 1px rgba(0,0,0,.12);
@@ -34,9 +34,9 @@
   --late:#ff8597; --on-late:#2b0b11; --late-bg:#3a1d23; --late-bd:#6e2f3b;
   --today:#f4a161; --on-today:#2b1505; --today-bg:#38281b; --today-bd:#6b4527;
   --soon:#e2bf63; --soon-bg:#322d1a;
-  --urg:#f28ee0; --on-urg:#2b0625; --urg-bg:#37182f; --urg-bd:#6e2c61;
+  --urg:#ff8597; --on-urg:#2b0b11; --urg-bg:#3a1d23; --urg-bd:#6e2f3b;
   --and:#e8cf6a; --and-bg:#353016;
-  --plat2:#86bbf0; --plat2-bg:#1b2e44; --plat1:#c4a8ee; --plat1-bg:#2e2342; --plat3:#f0a877; --plat3-bg:#3c291c;
+  --plat2:#d6d4d2; --plat2-bg:#3b3a39; --plat1:#d6d4d2; --plat1-bg:#3b3a39; --plat3:#d6d4d2; --plat3-bg:#3b3a39;
   --wait-long:#9fbbe0; --wait-long-bg:#1f2a3a;
   --bar:#4f8fd6; --bar-late:#e5566e; --track:#353433;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 0 1px rgba(0,0,0,.6);
@@ -51,9 +51,9 @@
   --late:#ff8597; --on-late:#2b0b11; --late-bg:#3a1d23; --late-bd:#6e2f3b;
   --today:#f4a161; --on-today:#2b1505; --today-bg:#38281b; --today-bd:#6b4527;
   --soon:#e2bf63; --soon-bg:#322d1a;
-  --urg:#f28ee0; --on-urg:#2b0625; --urg-bg:#37182f; --urg-bd:#6e2c61;
+  --urg:#ff8597; --on-urg:#2b0b11; --urg-bg:#3a1d23; --urg-bd:#6e2f3b;
   --and:#e8cf6a; --and-bg:#353016;
-  --plat2:#86bbf0; --plat2-bg:#1b2e44; --plat1:#c4a8ee; --plat1-bg:#2e2342; --plat3:#f0a877; --plat3-bg:#3c291c;
+  --plat2:#d6d4d2; --plat2-bg:#3b3a39; --plat1:#d6d4d2; --plat1-bg:#3b3a39; --plat3:#d6d4d2; --plat3-bg:#3b3a39;
   --wait-long:#9fbbe0; --wait-long-bg:#1f2a3a;
   --bar:#4f8fd6; --bar-late:#e5566e; --track:#353433;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 0 1px rgba(0,0,0,.6);
@@ -113,9 +113,6 @@ a.tab{text-decoration:none;display:inline-block}
 .chip[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:0}
 .chip.late{background:var(--late-bg);border-color:var(--late-bd);color:var(--late)}
 .chip.today{background:var(--today-bg);border-color:var(--today-bd);color:var(--today)}
-.chip.soon{background:var(--soon-bg);color:var(--soon)}
-.chip.urg{background:var(--urg-bg);border-color:var(--urg-bd);color:var(--urg)}
-.chip.and{background:var(--and-bg);color:var(--and)}
 .dot{width:7.5px;height:7.5px;border-radius:50%;background:currentColor;flex:none}
 .strip .sep{width:1px;height:19px;background:var(--line-2);margin-inline:4px}
 .lb-toggle{border:1px solid transparent;border-radius:4px;padding:3px 8px;font-size:11.5px;font-weight:700}
@@ -130,22 +127,45 @@ a.tab{text-decoration:none;display:inline-block}
 
 /* ---------- quadro ---------- */
 .main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
-.board{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;display:flex;gap:24px;padding:18px 22px 22px;align-items:flex-start}
+.board{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;display:flex;gap:14px;padding:18px 22px 22px;align-items:flex-start}
 .col{flex:0 0 300px;max-height:100%;display:flex;flex-direction:column;border-radius:9.5px;min-width:0;background:var(--col-bg);padding:11.5px 11.5px 4px}
-.col-head{display:flex;align-items:center;gap:6px;padding:4px 4px 6px}
+.col-head{display:flex;align-items:flex-start;gap:6px;padding:7px 7px 7px 5px;margin-bottom:9px;border-radius:7px;background:var(--surface);border:1px solid var(--line)}
+.col.mine .col-head{background:var(--accent-soft);border-color:transparent}
+.col.mine .col-title,.col.mine .col-count{color:var(--accent-strong)}
+.col-fold{border:0;background:transparent;padding:0;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;flex:none;color:var(--fg-3)}
+.col-fold:hover{background:var(--surface-2);color:var(--fg)}
+.col-fold svg{transform:rotate(90deg)}
+.col-title{font-weight:700;font-size:13.5px;line-height:1.35;min-width:0;overflow-wrap:break-word;margin:0;padding-top:2px}
+.col-count{font-size:12px;line-height:22px;color:var(--fg-2);font-weight:700;flex:none}
 .col-step{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);font-size:11px;font-weight:700;flex:none}
-.col-title{font-weight:700;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
-.col-count{font-size:11.5px;color:var(--fg-2);font-weight:600;flex:none}
-.col-late{font-size:11px;font-weight:700;color:var(--late);background:var(--late-bg);border-radius:999px;padding:1px 6.5px;white-space:nowrap;flex:none;margin-left:auto}
-.col-desc{font-size:11px;color:var(--fg-2);line-height:1.35;padding:0 5.5px 8px;text-wrap:pretty}
-.cards{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px 2px 9.5px;min-height:38px}
+.col-late{font-size:11px;line-height:18px;margin-top:2px;font-weight:700;color:var(--late);background:var(--late-bg);border-radius:999px;padding:0 7px;white-space:nowrap;flex:none;margin-left:auto}
+/* etapa recolhida: tira vertical com o nome e a contagem */
+.col.shut{flex:0 0 42px;padding:0;align-self:stretch}
+.col-strip{flex:1;min-height:0;width:100%;border:0;background:transparent;border-radius:9.5px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--fg-2)}
+.col-strip:hover{background:var(--surface);color:var(--fg)}
+.col-strip svg{flex:none;color:var(--fg-3)}
+.col-strip .col-count{line-height:1.3}
+.col-strip .col-late{margin:0;padding:0 6px}
+.col-strip .cs-name{writing-mode:vertical-rl;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0}
+.cards{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 9.5px;min-height:38px}
 .col-empty{color:var(--fg-3);font-size:12px;padding:6px}
-.card{background:var(--surface);border:1px solid transparent;border-radius:7.5px;box-shadow:var(--shadow);padding:11px 11px 9px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;width:100%}
-.card:hover{box-shadow:var(--shadow-h)}
-.card.late{background:var(--surface);background:color-mix(in srgb,var(--late) 6%,var(--surface));border-color:var(--late)}
-.card.today{background:var(--surface);background:color-mix(in srgb,var(--today) 6%,var(--surface));border-color:var(--today)}
-.card.urg{background:var(--urg-bg);border-color:var(--urg-bd);box-shadow:0 0 0 1px var(--urg-bd),var(--shadow)}
-.card.next{box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.card{--bar:transparent;background:var(--surface);border:1px solid transparent;border-radius:7px;box-shadow:inset 3px 0 0 var(--bar),var(--shadow);padding:9px 10px 8px 11px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;width:100%}
+.card:hover{box-shadow:inset 3px 0 0 var(--bar),var(--shadow-h)}
+.card.late{--bar:var(--late)}
+.card.today{--bar:var(--today)}
+.card.next{--bar:var(--accent)}
+.card.next.late{--bar:var(--late)} .card.next.today{--bar:var(--today)}
+.c-line{display:flex;align-items:center;gap:8px;padding-left:24.5px;font-size:12px;line-height:1.5;color:var(--fg-2);min-width:0}
+.c-info{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-info .c-code{margin:0 5px 0 0;padding:0;font-size:11px}
+.c-info b{font-weight:700}
+.c-info .is-urg{color:var(--late)} .c-info .is-next{color:var(--accent-strong)}
+.c-when{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-when.late{color:var(--late);font-weight:700} .c-when.today{color:var(--today);font-weight:700}
+.c-when.none{color:var(--fg-3)}
+.c-check{display:flex;align-items:center;gap:5px;padding-left:24.5px;font-size:12px;line-height:1.5;color:var(--fg-2);min-width:0}
+.c-check svg{flex:none} .c-check span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-line .cob{margin:1px 0 0}
 .card.done .c-title{text-decoration:line-through;color:var(--fg-3)}
 .labels{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .lb{font-size:10.5px;font-weight:700;padding:1px 6.5px;border-radius:3px;letter-spacing:.02em}
@@ -153,7 +173,6 @@ a.tab{text-decoration:none;display:inline-block}
 .lb.plat1{color:var(--plat1);background:var(--plat1-bg)}
 .lb.plat3{color:var(--plat3);background:var(--plat3-bg)}
 .lb.other{color:var(--fg-2);background:var(--surface-2);border:1px solid var(--line)}
-.next-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent-strong);background:var(--accent-soft);border-radius:3px;padding:1px 6px}
 /* código da tarefa (T + número do cartão no Trello) para citar no chat */
 .c-code{margin-left:auto;border:0;background:transparent;padding:0 3px;border-radius:3px;font:600 10.5px/1.5 ui-monospace,Consolas,monospace;color:var(--fg-3);letter-spacing:.02em;cursor:copy}
 .c-code:hover,.c-code:focus-visible{color:var(--accent-strong);background:var(--accent-soft)}
@@ -165,10 +184,6 @@ a.tab{text-decoration:none;display:inline-block}
 .ring.and{background:conic-gradient(var(--accent) 0 50%,transparent 50% 100%);border-color:var(--accent)}
 .ring.ok{background:var(--accent);border-color:var(--accent)}
 .c-title{font-weight:600;font-size:13.5px;line-height:1.38;overflow-wrap:anywhere;min-width:0}
-.c-flag{font-size:11px;font-weight:700;padding-left:25px}
-.c-flag.late{color:var(--late)} .c-flag.today{color:var(--today)} .c-flag.urg{color:var(--urg);text-transform:uppercase;letter-spacing:.02em;font-weight:800}
-.c-note{font-size:11.5px;line-height:1.42;color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;padding-left:25px}
-.c-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-left:25px;font-size:11.5px;color:var(--fg-2)}
 .due{display:inline-flex;align-items:center;gap:4px;border-radius:3px;padding:1px 5.5px 1px 4px;font-weight:600}
 .due.late{background:var(--late);color:var(--on-late)}
 .due.today{background:var(--today);color:var(--on-today)}
@@ -204,17 +219,9 @@ a.tab{text-decoration:none;display:inline-block}
 .fg-soon{font-size:11.5px;font-weight:700;color:var(--soon);background:var(--soon-bg);border-radius:999px;padding:1.5px 9px}
 .fg-ok{grid-column:1/-1;font-weight:600;color:var(--accent-strong);background:var(--accent-soft);border-radius:8px;padding:10px 14px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
-.fgrid .card{gap:5px;padding:10px 12px 9px}
-.fgrid .c-note{-webkit-line-clamp:2}
-.fgrid .labels{flex-wrap:nowrap}
-.fgrid .labels > *{flex:none}
-.fgrid .labels .c-stage{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:3px;font-size:11.5px;color:var(--fg-3);font-weight:600}
-.pill{font-size:11px;font-weight:700;border-radius:3px;padding:1px 7px;white-space:nowrap}
-.pill.late{background:var(--late);color:var(--on-late)} .pill.today{background:var(--today);color:var(--on-today)}
-.pill.urg{background:var(--urg);color:var(--on-urg)} .pill.soon{background:var(--soon-bg);color:var(--soon)}
-.f-foot{display:flex;align-items:flex-end;gap:10px;margin-top:auto;padding:2px 0 0 25px;min-height:27px}
-.f-foot .c-foot{flex:1;min-width:0;padding:0 0 3px;gap:3px 10px}
-.meta.cb{color:var(--accent-strong);font-weight:600}
+.fgrid .c-main .c-title{flex:1}
+.fgrid .c-main .c-when{font-size:12px;line-height:1.55}
+.fgrid .c-line{min-height:27px;margin-top:auto}
 .cob{flex:none;border:1px solid var(--line-2);background:var(--surface);border-radius:5px;padding:3px 10px;font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 .cob.ck-pick{gap:6px}
 .cob:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -344,7 +351,7 @@ details.adv summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--fg
 .loading{display:flex;gap:24px;padding:18px 22px}
 .skel{flex:0 0 300px;height:320px;border-radius:9.5px;background:var(--col-bg);opacity:.7}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-weight:600;font-size:12.5px;z-index:40;box-shadow:var(--shadow-h)}
-@media (max-width:640px){.foco{padding:12px 12px 24px}.fg.shut.half{grid-column:1/-1}.fgrid .labels{flex-wrap:wrap}}
+@media (max-width:640px){.foco{padding:12px 12px 24px}.fg.shut.half{grid-column:1/-1}}
 @media (max-width:640px){.search{flex:1 1 100%;order:5}.today-label{display:none}.ro-tag{display:none}.col{flex:0 0 88vw}}
 
 /* ---------- painel de notas (à direita do quadro) ---------- */
@@ -448,12 +455,6 @@ button.ring.ok:hover{background:var(--accent)}
 .ck-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer;font-size:16px}
 .ck div .ck-due .x-btn{padding:1px;margin:0 -2px 0 1px;opacity:1}
 @media (hover:hover){.ck div .ck-due.add{opacity:0}.ck div:hover .ck-due.add,.ck-due.add:focus-within{opacity:1}}
-.c-ck{margin-left:25px;display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--fg-2);border:1px solid var(--line-2);border-radius:4px;padding:2px 6px;min-width:0}
-.c-ck b{font-weight:700;flex:none;font-variant-numeric:tabular-nums}
-.c-ck .ck-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--fg-2)}
-.c-ck small{flex:none;margin-left:auto;color:var(--fg-3);font-size:11px}
-.c-ck.late{border-color:var(--late);color:var(--late)}
-.c-ck.today{border-color:var(--today);color:var(--today)}
 .add-row .ck-due{line-height:22px}
 </style>
 </head>
@@ -549,6 +550,7 @@ const ui = {
   view: ['quadro','resumo','grade','lembretes'].includes(saved.view) ? saved.view : 'quadro',
   mode: saved.mode === 'etapas' ? 'etapas' : 'foco',                                   // quadro: foco do dia ou colunas por etapa
   shut: new Set(Array.isArray(saved.shut) ? saved.shut : ['week', 'wait']),             // grupos recolhidos no foco do dia
+  colShut: new Set(Array.isArray(saved.colShut) ? saved.colShut : []),                 // etapas recolhidas no quadro
   q: '', quick: null, waiting: '',
   plats: new Set(Array.isArray(saved.plats) ? saved.plats : []),
   known: new Set(Array.isArray(saved.known) ? saved.known : []),
@@ -556,7 +558,7 @@ const ui = {
   open: null, newTask: null, raw: false, confirmArchive: false, dirty: false, attDel: null, attLink: false,
   doneOpen: new Set(), sort: {key:'due', dir:1}, setup: false, setupMsg: null
 };
-function persistUi(){ save(UI_STORE, {view: ui.view, mode: ui.mode, shut: [...ui.shut], plats: [...ui.plats], known: [...ui.known], noLabel: ui.noLabel}); }
+function persistUi(){ save(UI_STORE, {view: ui.view, mode: ui.mode, shut: [...ui.shut], colShut: [...ui.colShut], plats: [...ui.plats], known: [...ui.known], noLabel: ui.noLabel}); }
 /* plataforma que este navegador ainda não conhecia entra ligada no filtro */
 function syncPlats(){
   let changed = false;
@@ -866,37 +868,44 @@ function dueBadge(t){
   const cls = s === 'late' ? 'late' : s === 'urg' ? 'urg' : s === 'today' ? 'today' : s === 'soon' ? 'soon' : '';
   return `<span class="due ${cls}" title="${esc(relText(t))}">${ICON.cal}<span class="num">${esc(fmt(t.due))}</span></span>`;
 }
+/* cartão enxuto: título na primeira linha; código, plataforma, aguardando e prazo na segunda.
+   O resto (última anotação, tempo na etapa, checklist, anexos, referências) aparece ao passar o mouse e ao abrir. */
+function cardState(t){ const s = effState(t); return s === 'late' || s === 'today' ? s : ''; }
+function whenHTML(t){
+  if (t.done) return '';
+  const e = effDue(t); if (!e) return '<span class="c-when none">sem lembrete</span>';
+  const d = diffDays(e), s = cardState(t);
+  const tx = d < -1 ? `há ${-d} dias` : d === -1 ? 'ontem' : d === 0 ? 'hoje' : d === 1 ? 'amanhã' : fmt(e);
+  const tip = d < 0 ? `Atrasada: ${fmtLong(e)}` : `${t.due === e ? 'Lembrete' : 'Check'}: ${fmtLong(e)}`;
+  return `<span class="c-when ${s}" title="${esc(tip)}">${esc(tx)}</span>`;
+}
+function cardTip(t){
+  const l = listOf(t), out = [t.title];
+  if (lastUpdate(t)) out.push(lastUpdate(t));
+  if (t.due) out.push(`Lembrete: ${fmtLong(t.due)}`);
+  if (t.waiting) out.push(`Aguardando: ${t.waiting}`);
+  if (isRet(l) && !t.done){ const d = daysSince(stageSince(t)); if (d !== null) out.push(`Nesta etapa há ${plural(d, 'dia', 'dias')}`); }
+  const cb = t.done ? null : lastCob(t);
+  if (cb !== null) out.push(cb === 0 ? 'Cobrado hoje' : `Cobrado há ${plural(cb, 'dia', 'dias')}`);
+  if (t.ckTotal) out.push(`Checklist: ${t.ckDone}/${t.ckTotal}`);
+  if (t.attN) out.push(plural(t.attN, 'anexo', 'anexos'));
+  if (t.refs.length) out.push(t.refs.map(refStr).join(' · '));
+  return out.join('\n');
+}
+function infoHTML(t, opts = {}){
+  const p = [];
+  if (opts.next && !t.urg) p.push('<b class="is-next">Próxima</b>');
+  if (t.urg && !t.done) p.push('<b class="is-urg">Urgente</b>');
+  else if (!t.done && /urgente|importante/i.test(t.priority)) p.push(`<b>${esc(t.priority)}</b>`);
+  t.plats.forEach(x => p.push(esc(platName(x)))); t.other.forEach(x => p.push(esc(x)));
+  if (t.waiting) p.push(esc(t.waiting));
+  if (opts.stage) p.push(esc(listOf(t).name));
+  return `<span class="c-info">${codeBtn(t, 'c-code')}${p.join(' · ')}</span>`;
+}
 function cardHTML(t, opts = {}){
-  const ds = dueState(t), cs = ckDueOpen(t) ? ckState(t.ckNext.due) : '';
-  let s = visState(t);
-  if (!t.done && s !== 'late' && cs === 'late') s = 'late';
-  else if (!t.done && s !== 'late' && s !== 'urg' && s !== 'today' && cs === 'today') s = 'today';
-  const cls = t.done ? 'done' : (s === 'late' || s === 'urg' || s === 'today') ? s : '';
-  const l = listOf(t);
-  let flag = '';
-  if (!t.done){
-    if (s === 'late') flag = `<div class="c-flag late">${esc(ds === 'late' ? relText(t) : `Check ${ckRel(t.ckNext.due)}`)}</div>`;
-    else if (t.urg) flag = `<div class="c-flag urg">${esc(t.priority && /amanh/i.test(t.priority) ? URG : 'Urgente')}</div>`;
-    else if (s === 'today') flag = `<div class="c-flag today">${ds === 'today' ? 'Vence hoje' : 'Check vence hoje'}</div>`;
-  }
-  const foot = [dueBadge(t)];
-  if (t.waiting) foot.push(`<span class="meta" title="Aguardando">${ICON.wait}${esc(t.waiting)}</span>`);
-  if (isRet(l) && !t.done){
-    const d = daysSince(stageSince(t));
-    if (d !== null) foot.push(`<span class="meta since ${d >= 14 ? 'long' : ''}" title="Tempo nesta etapa">${ICON.clock}há ${plural(d, 'dia', 'dias')}</span>`);
-  }
-  if (t.ckTotal) foot.push(`<span class="meta" title="Checklist">${ICON.ck}<span class="num">${t.ckDone}/${t.ckTotal}</span></span>`);
-  if (t.attN) foot.push(`<span class="meta" title="${plural(t.attN, 'anexo', 'anexos')}">${ICON.clip}<span class="num">${t.attN}</span></span>`);
-  if (t.refs.length) foot.push(`<span class="meta" title="${esc(t.refs.map(refStr).join(' · '))}">${ICON.ref}<span class="num">${t.refs.length}</span></span>`);
-  if (t.priority && !/amanh/i.test(t.priority) && /urgente|importante/i.test(t.priority)) foot.push(`<span class="meta" style="color:var(--late);font-weight:700">${esc(t.priority)}</span>`);
-  const tags = platLabels(t) + (opts.next ? '<span class="next-tag">Próxima</span>' : '');
-  const w = canWrite();
-  return `<article class="card ${cls} ${opts.next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" ${w ? 'draggable="true"' : ''}>
-    ${tags || t.code ? `<div class="labels">${tags}${codeBtn(t, 'c-code')}</div>` : ''}
+  return `<article class="card ${t.done ? 'done' : cardState(t)} ${opts.next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" title="${esc(cardTip(t))}" ${canWrite() ? 'draggable="true"' : ''}>
     <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div></div>
-    ${flag}
-    ${lastUpdate(t) ? `<div class="c-note">${esc(lastUpdate(t))}</div>` : ''}
-    <div class="c-foot">${foot.join('')}</div>
+    <div class="c-line">${infoHTML(t, opts)}${whenHTML(t)}</div>
     ${ckLine(t)}
   </article>`;
 }
@@ -908,12 +917,12 @@ function ringHTML(t){
     ? `<button type="button" class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" data-ring="${esc(t.id)}" title="${ringTitle}" aria-label="${ringTitle}">${t.done ? ICON.tick : ''}</button>`
     : `<span class="ring ${t.done ? 'ok' : t.and ? 'and' : ''}" title="${ringTitle}">${t.done ? ICON.tick : ''}</span>`;
 }
-/* próxima check com prazo (só em tarefa aberta); a cor segue o prazo da check, não o lembrete do cartão */
+/* só quando é a check que puxa o prazo do cartão: mostra qual é */
 function ckLine(t){
-  const n = t.ckNext; if (t.done || !n) return '';
-  const s = ckState(n.due), more = t.ckDated - 1;
+  const n = t.ckNext; if (t.done || !n || (t.due && t.due <= n.due)) return '';
+  const more = t.ckDated - 1;
   const tip = `Próxima check: ${fmtLong(n.due)} (${ckRel(n.due)}) — ${n.name}${more ? ` · mais ${plural(more, 'check', 'checks')} com prazo` : ''}`;
-  return `<div class="c-ck ${s === 'late' || s === 'today' ? s : ''}" title="${esc(tip)}">${ICON.ck}<b>${esc(ddmm(n.due))}</b><span class="ck-t">${esc(n.name)}</span>${more ? `<small>+${more}</small>` : ''}</div>`;
+  return `<div class="c-check" title="${esc(tip)}">${ICON.ck}<span>${esc(n.name)}</span></div>`;
 }
 /* prazo ao lado de cada check no cartão aberto: toque para escolher a data (grava "@dd/mm" no texto do item) */
 function ckDueHTML(i, w){
@@ -989,38 +998,16 @@ function lastCob(t){
   const m = COB_RE.exec(n), iso = noteISO(m[1], m[2]); return iso ? daysSince(iso) : null;
 }
 function focoCard(t, g, next){
-  const l = listOf(t), ds = dueState(t), w = canWrite(), e = effDue(t), d = e ? diffDays(e) : null;
-  let pill = '';
-  if (g === 'late') pill = `<span class="pill late">${esc(ds === 'late' ? relText(t) : `Check ${ckRel(t.ckNext.due)}`)}</span>`;
-  else if (g === 'today') pill = `<span class="pill today">${ds === 'today' ? 'Vence hoje' : 'Check vence hoje'}</span>`;
-  else if (g === 'week' && d <= nextWork()) pill = `<span class="pill soon">${d === 1 ? 'Amanhã' : weekday(e)}</span>`;
-  if (t.urg && !t.done) pill += '<span class="pill urg">Urgente</span>';
-  const foot = [];
-  if (t.due) foot.push(g === 'late' || g === 'today' ? `<span class="meta" title="Lembrete">${ICON.cal}<span class="num">${esc(fmt(t.due))}</span></span>` : dueBadge(t));
-  if (t.waiting) foot.push(`<span class="meta" title="Aguardando">${ICON.wait}${esc(t.waiting)}</span>`);
-  if (isRet(l) && !t.done){
-    const n = daysSince(stageSince(t));
-    if (n !== null) foot.push(`<span class="meta since ${n >= 14 ? 'long' : ''}" title="Tempo nesta etapa">${ICON.clock}há ${plural(n, 'dia', 'dias')}</span>`);
-  }
-  const cb = t.done ? null : lastCob(t);
-  if (cb !== null) foot.push(`<span class="meta cb" title="Última cobrança pelo botão Cobrado">${ICON.tick}${cb === 0 ? 'cobrado hoje' : `cobrado há ${plural(cb, 'dia', 'dias')}`}</span>`);
-  if (t.ckTotal) foot.push(`<span class="meta" title="Checklist">${ICON.ck}<span class="num">${t.ckDone}/${t.ckTotal}</span></span>`);
-  if (t.attN) foot.push(`<span class="meta" title="${plural(t.attN, 'anexo', 'anexos')}">${ICON.clip}<span class="num">${t.attN}</span></span>`);
-  if (t.refs.length) foot.push(`<span class="meta" title="${esc(t.refs.map(refStr).join(' · '))}">${ICON.ref}<span class="num">${t.refs.length}</span></span>`);
-  if (!t.urg && /urgente|importante/i.test(t.priority)) foot.push(`<span class="meta" style="color:var(--late);font-weight:700">${esc(t.priority)}</span>`);
-  else if (/baixa/i.test(t.priority)) foot.push('<span class="meta">Prioridade baixa</span>');
+  const l = listOf(t), ds = dueState(t), w = canWrite();
   const pick = label => `<label class="cob ck-pick" title="Escolher a data do lembrete">${ICON.cal}${label}<input type="date" class="ck-date" data-foco-due="${esc(t.id)}" value="${t.due || ''}" aria-label="${label}: ${esc(t.title)}"></label>`;
   let act = '';
   if (w && (g === 'late' || g === 'today')) act = isPend(l) && ds !== 'none' && ds !== 'future' && ds !== 'soon' ? pick('Remarcar')
     : `<button type="button" class="cob" data-cob="${esc(t.id)}" title="Registra a cobrança no histórico e volta a lembrar em ${esc(ddmm(cobDate()))}">${ICON.tick}Cobrado<small>+${COB_DIAS} dias</small></button>`;
   else if (w && g === 'none') act = pick('Definir lembrete');
-  const cls = t.done ? 'done' : g === 'late' || g === 'today' ? g : t.urg ? 'urg' : '';
-  return `<article class="card ${cls} ${next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}">
-    <div class="labels">${platLabels(t)}${pill}${next ? '<span class="next-tag">Próxima</span>' : ''}${g === 'me' ? '' : `<span class="c-stage" title="${esc(l.name)}">${l.idx}. ${esc(l.name)}</span>`}${codeBtn(t, 'c-code')}</div>
-    <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div></div>
-    ${lastUpdate(t) ? `<div class="c-note">${esc(lastUpdate(t))}</div>` : ''}
+  return `<article class="card ${t.done ? 'done' : cardState(t)} ${next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" title="${esc(cardTip(t))}">
+    <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div>${g === 'none' ? '' : whenHTML(t)}</div>
     ${ckLine(t)}
-    ${foot.length || act ? `<div class="f-foot"><div class="c-foot">${foot.join('')}</div>${act}</div>` : ''}
+    <div class="c-line">${infoHTML(t, {next, stage: g !== 'me'})}${act}</div>
   </article>`;
 }
 function renderFoco(){
@@ -1047,7 +1034,7 @@ function renderFoco(){
 
 /* ---------- quadro: Etapas ---------- */
 function renderBoard(){
-  const w = canWrite();
+  const w = canWrite(), filtered = !!(ui.q || ui.quick || ui.waiting);
   const cols = board.lists.map(l => {
     const all = board.tasks.filter(t => t.listId === l.id && matches(t));
     const open = all.filter(t => !t.done).sort(isPend(l) ? byQueue : byPrazo);
@@ -1056,9 +1043,13 @@ function renderBoard(){
     const nextId = isPend(l) && open.length ? open[0].id : null;
     const desc = LIST_DESC[norm(l.name)] || '';
     const doneOpen = ui.doneOpen.has(l.id);
-    return `<section class="col" data-list="${esc(l.id)}" aria-label="${esc(l.name)}">
-      <div class="col-head"><span class="col-step">${l.idx}</span><h2 class="col-title" title="${esc(l.name)}">${esc(l.name)}</h2><span class="col-count num">${open.length}</span>${late ? `<span class="col-late num">${late} atras.</span>` : ''}${w ? `<button type="button" class="col-add" data-act="new" data-list="${esc(l.id)}" title="Nova tarefa nesta etapa" aria-label="Nova tarefa em ${esc(l.name)}" ${late ? '' : 'style="margin-left:auto"'}>${ICON.plus}</button>` : ''}</div>
-      ${desc ? `<div class="col-desc">${esc(desc)}</div>` : ''}
+    const lateTag = late ? `<span class="col-late num" title="${plural(late, 'atrasada', 'atrasadas')}">${late}</span>` : '';
+    /* com busca ou filtro ligado, a etapa recolhida abre se tiver resultado */
+    if (ui.colShut.has(l.id) && !(filtered && all.length)) return `<section class="col shut ${isPend(l) ? 'mine' : ''}" data-list="${esc(l.id)}" aria-label="${esc(l.name)}">
+      <button type="button" class="col-strip" data-col="${esc(l.id)}" aria-expanded="false" title="Abrir ${esc(l.name)}">${ICON.chev}<span class="col-count num">${open.length}</span>${lateTag}<span class="cs-name">${esc(l.name)}</span></button>
+    </section>`;
+    return `<section class="col ${isPend(l) ? 'mine' : ''}" data-list="${esc(l.id)}" aria-label="${esc(l.name)}">
+      <div class="col-head" ${desc ? `title="${esc(desc)}"` : ''}><button type="button" class="col-fold" data-col="${esc(l.id)}" aria-expanded="true" title="Recolher a etapa" aria-label="Recolher ${esc(l.name)}">${ICON.chev}</button><h2 class="col-title">${esc(l.name)}</h2><span class="col-count num">${open.length}</span>${lateTag}${w ? `<button type="button" class="col-add" data-act="new" data-list="${esc(l.id)}" title="Nova tarefa nesta etapa" aria-label="Nova tarefa em ${esc(l.name)}" ${late ? '' : 'style="margin-left:auto"'}>${ICON.plus}</button>` : ''}</div>
       <div class="cards">
         ${open.map(t => cardHTML(t, {next: t.id === nextId})).join('') || '<div class="col-empty">Nada aqui com os filtros atuais.</div>'}
         ${done.length ? `<button type="button" class="done-toggle" data-done="${esc(l.id)}" aria-expanded="${doneOpen}">${ICON.chev}Concluídas (${done.length})</button>${doneOpen ? done.map(t => cardHTML(t)).join('') : ''}` : ''}
@@ -1382,14 +1373,14 @@ function captureScroll(){
   const b = $('.board'); if (b) k.bl = b.scrollLeft;
   const s = $('.scroll'); if (s) k.st = s.scrollTop;
   const f = $('.foco'); if (f) k.ft = f.scrollTop;
-  document.querySelectorAll('.col[data-list]').forEach(c => { k.cols[c.dataset.list] = c.querySelector('.cards').scrollTop; });
+  document.querySelectorAll('.col[data-list]').forEach(c => { const x = c.querySelector('.cards'); if (x) k.cols[c.dataset.list] = x.scrollTop; });
   return k;
 }
 function restoreScroll(k){
   const b = $('.board'); if (b && k.bl != null) b.scrollLeft = k.bl;
   const s = $('.scroll'); if (s && k.st != null) s.scrollTop = k.st;
   const f = $('.foco'); if (f && k.ft != null) f.scrollTop = k.ft;
-  document.querySelectorAll('.col[data-list]').forEach(c => { const v = k.cols[c.dataset.list]; if (v != null) c.querySelector('.cards').scrollTop = v; });
+  document.querySelectorAll('.col[data-list]').forEach(c => { const v = k.cols[c.dataset.list], x = c.querySelector('.cards'); if (v != null && x) x.scrollTop = v; });
 }
 function render(opts = {}){
   TODAY = isoLocal(new Date());
@@ -1673,6 +1664,7 @@ document.addEventListener('click', e => {
   if (ds.cob){ cobrar(T(ds.cob)); return; }
   if (ds.mode){ ui.mode = ds.mode; persistUi(); render(); return; }
   if (ds.fg){ if (ui.q || ui.quick || ui.waiting) return; ui.shut.has(ds.fg) ? ui.shut.delete(ds.fg) : ui.shut.add(ds.fg); persistUi(); render(); return; }
+  if (ds.col){ if (ui.colShut.has(ds.col) || !(ui.q || ui.quick || ui.waiting)){ ui.colShut.has(ds.col) ? ui.colShut.delete(ds.col) : ui.colShut.add(ds.col); persistUi(); render(); } return; }
   if (ds.ntplat){ t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true')); return; }
   if (ds.act && t.tagName === 'BUTTON'){ act(ds.act, t); return; }
   if (ds.copy){
