@@ -15,7 +15,7 @@
   --accent:#31752f; --accent-strong:#1f5c1d; --accent-soft:#e6f1e4; --on-accent:#ffffff;
   --late:#c4314b; --on-late:#ffffff; --late-bg:#fdf0f2; --late-bd:#eab0bb;
   --today:#c25000; --on-today:#ffffff; --today-bg:#fdf3eb; --today-bd:#f0c19d;
-  --soon:#835c00; --soon-bg:#fbf4df;
+  --soon:#835c00; --amar:#f2c811; --on-amar:#3a2c00; --soon-bg:#fbf4df;
   --urg:#c4314b; --on-urg:#ffffff; --urg-bg:#fdf0f2; --urg-bd:#eab0bb;
   --and:#8a6d00; --and-bg:#fbf1c7;
   --plat2:#484644; --plat2-bg:#e6e4e1; --plat1:#484644; --plat1-bg:#e6e4e1; --plat3:#484644; --plat3-bg:#e6e4e1;
@@ -33,7 +33,7 @@
   --accent:#6fb46d; --accent-strong:#93cf90; --accent-soft:#22361f; --on-accent:#0c1e0b;
   --late:#ff8597; --on-late:#2b0b11; --late-bg:#3a1d23; --late-bd:#6e2f3b;
   --today:#f4a161; --on-today:#2b1505; --today-bg:#38281b; --today-bd:#6b4527;
-  --soon:#e2bf63; --soon-bg:#322d1a;
+  --soon:#f0cf4f; --amar:#f0cf4f; --on-amar:#2c2200; --soon-bg:#322d1a;
   --urg:#ff8597; --on-urg:#2b0b11; --urg-bg:#3a1d23; --urg-bd:#6e2f3b;
   --and:#e8cf6a; --and-bg:#353016;
   --plat2:#d6d4d2; --plat2-bg:#3b3a39; --plat1:#d6d4d2; --plat1-bg:#3b3a39; --plat3:#d6d4d2; --plat3-bg:#3b3a39;
@@ -50,7 +50,7 @@
   --accent:#6fb46d; --accent-strong:#93cf90; --accent-soft:#22361f; --on-accent:#0c1e0b;
   --late:#ff8597; --on-late:#2b0b11; --late-bg:#3a1d23; --late-bd:#6e2f3b;
   --today:#f4a161; --on-today:#2b1505; --today-bg:#38281b; --today-bd:#6b4527;
-  --soon:#e2bf63; --soon-bg:#322d1a;
+  --soon:#f0cf4f; --amar:#f0cf4f; --on-amar:#2c2200; --soon-bg:#322d1a;
   --urg:#ff8597; --on-urg:#2b0b11; --urg-bg:#3a1d23; --urg-bd:#6e2f3b;
   --and:#e8cf6a; --and-bg:#353016;
   --plat2:#d6d4d2; --plat2-bg:#3b3a39; --plat1:#d6d4d2; --plat1-bg:#3b3a39; --plat3:#d6d4d2; --plat3-bg:#3b3a39;
@@ -155,6 +155,20 @@ a.tab{text-decoration:none;display:inline-block}
 .card.today{--bar:var(--today)}
 .card.next{--bar:var(--accent)}
 .card.next.late{--bar:var(--late)} .card.next.today{--bar:var(--today)}
+.grp{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--fg-2);padding:7px 3px 1px}
+.grp:first-child{padding-top:0}
+.grp::after{content:"";flex:1;height:1px;background:var(--line-2);opacity:.6}
+.grp.late{color:var(--late)} .grp.today{color:var(--today)} .grp.me{color:var(--accent-strong)}
+.card.hot{padding:11px 11px 10px 13px;gap:5px;box-shadow:inset 4px 0 0 var(--bar),var(--shadow)}
+.card.hot .c-title{font-size:14.5px;font-weight:700}
+.card.hot .c-when.late{background:var(--late);color:var(--on-late);border-radius:4px;padding:0 7px}
+.card.hot .c-when.today{background:var(--today);color:var(--on-today);border-radius:4px;padding:0 7px}
+.c-last{padding-left:24.5px;font-size:12.5px;line-height:1.4;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card.soon{--bar:var(--amar)}
+.card.soon .c-when{background:var(--amar);color:var(--on-amar);border-radius:4px;padding:0 7px;font-weight:700}
+.grp.soon{color:var(--soon)}
+.card.calm{background:transparent;border-color:var(--line);box-shadow:none}
+.card.calm .c-title{font-weight:500;color:var(--fg-2);font-size:13px}
 .c-line{display:flex;align-items:center;gap:8px;padding-left:24.5px;font-size:12px;line-height:1.5;color:var(--fg-2);min-width:0}
 .c-info{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c-info .c-code{margin:0 5px 0 0;padding:0;font-size:11px}
@@ -903,11 +917,20 @@ function infoHTML(t, opts = {}){
   return `<span class="c-info">${codeBtn(t, 'c-code')}${p.join(' · ')}</span>`;
 }
 function cardHTML(t, opts = {}){
-  return `<article class="card ${t.done ? 'done' : cardState(t)} ${opts.next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" title="${esc(cardTip(t))}" ${canWrite() ? 'draggable="true"' : ''}>
+  const hot = !t.done && (cardState(t) || opts.next), last = hot ? lastUpdate(t) : '';
+  return `<article class="card ${t.done ? 'done' : cardState(t)} ${opts.next ? 'next' : ''} ${hot ? 'hot' : opts.calm ? 'calm' : ''} ${opts.soon ? 'soon' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" title="${esc(cardTip(t))}" ${canWrite() ? 'draggable="true"' : ''}>
     <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div></div>
-    <div class="c-line">${infoHTML(t, opts)}${whenHTML(t)}</div>
     ${ckLine(t)}
+    ${last ? `<div class="c-last">${esc(last)}</div>` : ''}
+    <div class="c-line">${infoHTML(t, opts)}${whenHTML(t)}</div>
   </article>`;
+}
+/* grupos dentro de cada etapa, pelo prazo que puxa a tarefa; "amanhã" é o próximo dia útil */
+const GRP = [['late', 'Atrasadas'], ['today', 'Vencem hoje'], ['soon', 'Vencem amanhã'], ['next', 'Fazer primeiro'], ['week', 'Próximos 7 dias'], ['later', 'Depois'], ['none', 'Sem lembrete']];
+function grpOf(t, next){ const e = effDue(t), d = e ? diffDays(e) : null; return d !== null && d < 0 ? 'late' : d === 0 ? 'today' : d !== null && d <= nextWork() ? 'soon' : next ? 'next' : d === null ? 'none' : d <= 7 ? 'week' : 'later'; }
+function groupsHTML(open, nextId, pend){
+  const by = {}; open.forEach(t => (by[grpOf(t, t.id === nextId)] = by[grpOf(t, t.id === nextId)] || []).push(t));
+  return GRP.filter(g => by[g[0]]).map(([k, n]) => `<div class="grp ${k === 'next' ? 'me' : k}">${pend && k === 'none' ? 'Na fila' : k === 'soon' && nextWork() > 1 ? 'Vencem até segunda' : n} <span class="num">${by[k].length}</span></div>` + by[k].map(t => cardHTML(t, {next: t.id === nextId, soon: k === 'soon', calm: k === 'later' || (k === 'none' && !pend)})).join('')).join('');
 }
 /* bolinha do cartão: concluir ou reabrir */
 function ringHTML(t){
@@ -1004,9 +1027,12 @@ function focoCard(t, g, next){
   if (w && (g === 'late' || g === 'today')) act = isPend(l) && ds !== 'none' && ds !== 'future' && ds !== 'soon' ? pick('Remarcar')
     : `<button type="button" class="cob" data-cob="${esc(t.id)}" title="Registra a cobrança no histórico e volta a lembrar em ${esc(ddmm(cobDate()))}">${ICON.tick}Cobrado<small>+${COB_DIAS} dias</small></button>`;
   else if (w && g === 'none') act = pick('Definir lembrete');
-  return `<article class="card ${t.done ? 'done' : cardState(t)} ${next ? 'next' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" title="${esc(cardTip(t))}">
+  const e = effDue(t), hot = !t.done && (cardState(t) || next), last = hot ? lastUpdate(t) : '';
+  const soon = !t.done && !cardState(t) && e && diffDays(e) <= nextWork();
+  return `<article class="card ${t.done ? 'done' : cardState(t)} ${next ? 'next' : ''} ${hot ? 'hot' : ''} ${soon ? 'soon' : ''}" data-open="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}" title="${esc(cardTip(t))}">
     <div class="c-main">${ringHTML(t)}<div class="c-title">${esc(t.title)}</div>${g === 'none' ? '' : whenHTML(t)}</div>
     ${ckLine(t)}
+    ${last ? `<div class="c-last">${esc(last)}</div>` : ''}
     <div class="c-line">${infoHTML(t, {next, stage: g !== 'me'})}${act}</div>
   </article>`;
 }
@@ -1037,10 +1063,10 @@ function renderBoard(){
   const w = canWrite(), filtered = !!(ui.q || ui.quick || ui.waiting);
   const cols = board.lists.map(l => {
     const all = board.tasks.filter(t => t.listId === l.id && matches(t));
-    const open = all.filter(t => !t.done).sort(isPend(l) ? byQueue : byPrazo);
+    const open = all.filter(t => !t.done).sort(isPend(l) ? (a, b) => prioRank(a) - prioRank(b) || byQueue(a, b) : byPrazo);
     const done = all.filter(t => t.done);
     const late = open.filter(t => effState(t) === 'late').length;
-    const nextId = isPend(l) && open.length ? open[0].id : null;
+    const nextT = isPend(l) ? open.find(t => !cardState(t)) : null, nextId = nextT ? nextT.id : null;   // a mesma do Foco do dia
     const desc = LIST_DESC[norm(l.name)] || '';
     const doneOpen = ui.doneOpen.has(l.id);
     const lateTag = late ? `<span class="col-late num" title="${plural(late, 'atrasada', 'atrasadas')}">${late}</span>` : '';
@@ -1051,7 +1077,7 @@ function renderBoard(){
     return `<section class="col ${isPend(l) ? 'mine' : ''}" data-list="${esc(l.id)}" aria-label="${esc(l.name)}">
       <div class="col-head" ${desc ? `title="${esc(desc)}"` : ''}><button type="button" class="col-fold" data-col="${esc(l.id)}" aria-expanded="true" title="Recolher a etapa" aria-label="Recolher ${esc(l.name)}">${ICON.chev}</button><h2 class="col-title">${esc(l.name)}</h2><span class="col-count num">${open.length}</span>${lateTag}${w ? `<button type="button" class="col-add" data-act="new" data-list="${esc(l.id)}" title="Nova tarefa nesta etapa" aria-label="Nova tarefa em ${esc(l.name)}" ${late ? '' : 'style="margin-left:auto"'}>${ICON.plus}</button>` : ''}</div>
       <div class="cards">
-        ${open.map(t => cardHTML(t, {next: t.id === nextId})).join('') || '<div class="col-empty">Nada aqui com os filtros atuais.</div>'}
+        ${groupsHTML(open, nextId, isPend(l)) || '<div class="col-empty">Nada aqui com os filtros atuais.</div>'}
         ${done.length ? `<button type="button" class="done-toggle" data-done="${esc(l.id)}" aria-expanded="${doneOpen}">${ICON.chev}Concluídas (${done.length})</button>${doneOpen ? done.map(t => cardHTML(t)).join('') : ''}` : ''}
       </div>
     </section>`;
